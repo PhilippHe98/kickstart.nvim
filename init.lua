@@ -3,8 +3,6 @@
 --  NOTE: Must happen before plugins are loaded (otherwise wrong leader will be used)
 vim.g.mapleader = ' '
 vim.g.maplocalleader = ' '
-
--- Set to true if you have a Nerd Font installed and selected in the terminal
 vim.g.have_nerd_font = true
 
 -- [[ Setting options ]]
@@ -12,16 +10,9 @@ vim.g.have_nerd_font = true
 -- NOTE: You can change these options as you wish!
 --  For more options, you can see `:help option-list`
 
--- Make line numbers default
 vim.o.number = true
--- You can also add relative line numbers, to help with jumping.
---  Experiment for yourself to see if you like it!
-vim.o.relativenumber = true
-
--- Enable mouse mode, can be useful for resizing splits for example!
+vim.o.relativenumber = false
 vim.o.mouse = 'a'
-
--- Don't show the mode, since it's already in the status line
 vim.o.showmode = false
 
 -- Sync clipboard between OS and Neovim.
@@ -215,18 +206,6 @@ end
 local rtp = vim.opt.rtp
 rtp:prepend(lazypath)
 
--- [[ Configure and install plugins ]]
---
---  To check the current status of your plugins, run
---    :Lazy
---
---  You can press `?` in this menu for help. Use `:q` to close the window
---
---  To update plugins you can run
---    :Lazy update
---
--- Aktives Colorscheme – hier zentral wechseln (z.B. 'tokyonight-night', 'moonfly',
--- 'kanagawa-wave', 'catppuccin'). Wird nach dem Laden der Plugins aktiviert.
 vim.g.my_colorscheme = 'kanagawa'
 
 -- NOTE: Here is where you install your plugins.
@@ -239,13 +218,6 @@ require('lazy').setup({
   -- keys can be used to configure plugin behavior/loading/etc.
   --
   -- Use `opts = {}` to automatically pass options to a plugin's `setup()` function, forcing the plugin to be loaded.
-  --
-  -- { -- Roslyn LSP for C#
-  --   'seblyng/roslyn.nvim',
-  --   ---@module 'roslyn.config'
-  --   ---@type RoslynNvimConfig
-  --   opts = {},
-  -- },
   -- Alternatively, use `config = function() ... end` for full control over the configuration.
   -- If you prefer to call `setup` explicitly, use:
   --    {
@@ -407,7 +379,7 @@ require('lazy').setup({
           },
         },
         defaults = {
-          layout_strategy = 'horizontal', -- Oder 'horizontal'
+          layout_strategy = 'horizontal',
           layout_config = {
             vertical = {
               width = 0.9,
@@ -420,7 +392,7 @@ require('lazy').setup({
               preview_width = 0.6,
             },
           },
-          path_display = { 'filename_first' }, -- sldfjösdlkfkjdsflkjfdsö
+          path_display = { 'filename_first' },
           hidden = true,
           mappings = {
             i = { ['<c-enter>'] = 'to_fuzzy_refine' },
